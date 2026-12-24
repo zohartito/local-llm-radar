@@ -1,12 +1,15 @@
 # Standard automation onboarding (PR-Janitor). Keep npm deps + GitHub Actions current.
 # Modeled on tools-dashboard / handoff .github/dependabot.yml.
 version: 2
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: "monthly"
 updates:
   - package-ecosystem: "npm"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
     ignore:
       # TypeScript 7.0 is the Go-native compiler rewrite: it drops @types/node
       # global resolution under NodeNext (process/console/Buffer/node:* fail with
@@ -17,5 +20,5 @@ updates:
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
